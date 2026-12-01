@@ -1,59 +1,67 @@
 <!DOCTYPE html>
-<html>
-<head><title>PeerConnect Lite - UNIZULU</title>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PeerConnect Lite - Student Community</title>
 <style>
-body{font-family:Arial;max-width:800px;margin:20px auto;padding:20px;background:#f4f4f4}
-.card{background:white;padding:15px;margin:10px 0;border-radius:8px}
-input,textarea,select{width:100%;padding:10px;margin:5px 0}
-button{background:#0066cc;color:white;padding:10px;border:none;border-radius:5px;cursor:pointer}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f6f7fb;--card:#fff;--text:#111827;--muted:#6b7280;--primary:#4f46e5;--primary2:#7c3aed;--border:#e5e7eb}
+body.dark{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--border:#334155}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);transition:.3s}
+header{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:white;padding:14px 16px;position:sticky;top:0;z-index:10}
+.top{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+.logo{font-weight:800;font-size:20px} .logo span{opacity:.8;font-weight:400;font-size:13px;display:block}
+button{cursor:pointer;border:0}
+.btn{background:white;color:#4f46e5;padding:8px 14px;border-radius:999px;font-weight:700}
+.btn-dark{background:#111827;color:white;padding:8px 12px;border-radius:999px}
+.wrap{max-width:900px;margin:auto;padding:16px}
+.hero{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;margin-bottom:16px}
+.hero h1{font-size:28px;line-height:1.2} .hero p{color:var(--muted);margin:10px 0 14px}
+.pills{display:flex;gap:8px;flex-wrap:wrap} .pill{background:#eef2ff;color:#4f46e5;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+body.dark .pill{background:#312e81;color:#c7d2fe}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:12px}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);margin-bottom:10px;font-size:15px}
+textarea{min-height:90px;resize:vertical}
+.primary{background:var(--primary);color:white;padding:12px;border-radius:12px;font-weight:700;width:100%}
+.post-head{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#4f46e5,#ec4899);color:white;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+.post-head b{font-size:15px} .post-head small{color:var(--muted);display:block}
+.post-text{line-height:1.6;white-space:pre-wrap}
+.tag{display:inline-block;background:#ecfdf5;color:#047857;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;margin-top:10px}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.auth-grid{grid-template-columns:1fr}.hero h1{font-size:24px}}
+.hidden{display:none}
+.tabs{display:flex;gap:8px;margin-bottom:12px} .tab{padding:8px 16px;border-radius:999px;background:var(--card);border:1px solid var(--border);color:var(--text)} .tab.active{background:var(--primary);color:white}
 </style>
 </head>
 <body>
-<h1>🎓 PeerConnect Lite</h1>
-<p>Connect UNIZULU students - Ask questions, share resources</p>
+<header><div class="top"><div class="logo">PeerConnect 💬<span>Students helping students</span></div><div><button class="btn-dark" onclick="toggleDark()">🌙 / ☀️</button> <button class="btn" onclick="logout()" id="logoutBtn">Logout</button></div></div></header>
+<div class="wrap">
+<div class="hero"><h1>Ask. Share. Support each other.</h1><p>A safe space for students to talk about academics, NSFAS, mental health & campus life. No judgement.</p><div class="pills"><span class="pill">#Academics</span><span class="pill">#NSFAS</span><span class="pill">#MentalHealth</span><span class="pill">#CampusLife</span></div></div>
 
-<div class="card">
-<h3>Register / Login</h3>
-<input id="name" placeholder="Full Name">
-<input id="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password">
-<input id="course" placeholder="Course e.g. BSc CS">
-<button onclick="register()">Register</button>
-<button onclick="login()">Login</button>
-<p id="authMsg"></p>
+<div id="authBox" class="card"><div class="tabs"><button class="tab active" id="tabLogin" onclick="showTab('login')">Login</button><button class="tab" id="tabRegister" onclick="showTab('register')">Create Account</button></div>
+<div id="loginForm"><input id="loginEmail" placeholder="Email"><input id="loginPass" type="password" placeholder="Password"><button class="primary" onclick="login()">Login</button></div>
+<div id="registerForm" class="hidden"><input id="regName" placeholder="Full Name"><input id="regEmail" placeholder="Email"><input id="regPass" type="password" placeholder="Password"><button class="primary" onclick="register()">Create Free Account</button></div><p id="authMsg" style="margin-top:10px;color:#dc2626"></p></div>
+
+<div id="app" class="hidden">
+<div class="card"><div class="post-head"><div class="avatar" id="myAvatar">Y</div><div><b id="myName">You</b><small>Share with the community</small></div></div><input id="postTitle" placeholder="Title - e.g. Struggling with NSFAS appeal..."><textarea id="postBody" placeholder="What's on your mind?"></textarea><select id="postCat"><option>Academics</option><option>NSFAS</option><option>MentalHealth</option><option>CampusLife</option><option>Other</option></select><button class="primary" onclick="createPost()">Post to Community →</button></div>
+<h3 style="margin:14px 0 10px">Recent Posts</h3><div id="posts"></div>
 </div>
-
-<div class="card">
-<h3>Ask a Question</h3>
-<input id="title" placeholder="Title e.g. How to pass COMP315?">
-<select id="module"><option>COMP315</option><option>MATH201</option><option>COMP201</option></select>
-<textarea id="content" placeholder="Your question..."></textarea>
-<button onclick="postQuestion()">Post Question</button>
 </div>
-
-<div id="posts"></div>
-
 <script>
-async function register(){
-  const res = await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('name').value,email:document.getElementById('email').value,password:document.getElementById('password').value,course:document.getElementById('course').value})});
-  const data = await res.json();
-  document.getElementById('authMsg').innerText = data.success ? 'Registered! Now login' : data.message;
-}
-async function login(){
-  const res = await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('email').value,password:document.getElementById('password').value})});
-  const data = await res.json();
-  document.getElementById('authMsg').innerText = data.success ? 'Welcome '+data.name : data.message;
-}
-async function postQuestion(){
-  await fetch('/api/posts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:document.getElementById('title').value,content:document.getElementById('content').value,module:document.getElementById('module').value})});
-  loadPosts();
-}
-async function loadPosts(){
-  const res = await fetch('/api/posts');
-  const posts = await res.json();
-  document.getElementById('posts').innerHTML = posts.map(p=>`<div class="card"><h3>${p.title}</h3><p><b>${p.module}</b> by ${p.author}</p><p>${p.content}</p></div>`).join('');
-}
-loadPosts();
+let token=localStorage.getItem('token')||''; let user=null;
+function toggleDark(){document.body.classList.toggle('dark');localStorage.setItem('dark',document.body.classList.contains('dark'))}
+if(localStorage.getItem('dark')==='true')document.body.classList.add('dark');
+function showTab(t){document.getElementById('loginForm').classList.toggle('hidden',t!=='login');document.getElementById('registerForm').classList.toggle('hidden',t!=='register');document.getElementById('tabLogin').classList.toggle('active',t==='login');document.getElementById('tabRegister').classList.toggle('active',t==='register')}
+async function api(path,method,body){const r=await fetch(path,{method,headers:{'Content-Type':'application/json','Authorization':token?`Bearer ${token}`:''},body:body?JSON.stringify(body):undefined});return r.json();}
+async function register(){const d=await api('/api/register','POST',{name:regName.value,email:regEmail.value,password:regPass.value});if(d.token||d.success){authMsg.textContent='Account created! Please login.';showTab('login')}else authMsg.textContent=d.error||d.message||'Could not register';}
+async function login(){const d=await api('/api/login','POST',{email:loginEmail.value,password:loginPass.value});if(d.token){token=d.token;localStorage.setItem('token',token);user=d.user||{name:loginEmail.value};init()}else authMsg.textContent=d.error||d.message||'Login failed';}
+function logout(){localStorage.removeItem('token');token='';location.reload()}
+async function createPost(){const d=await api('/api/posts','POST',{title:postTitle.value,body:postBody.value,content:postBody.value,category:postCat.value});if(d.error)alert(d.error);else{postTitle.value='';postBody.value='';loadPosts()}}
+async function loadPosts(){const d=await api('/api/posts','GET');const list=Array.isArray(d)?d:(d.posts||[]);posts.innerHTML=list.length?list.map(p=>{const name=p.author||p.name||p.user||'Student';const title=p.title||'';const text=p.body||p.content||'';return `<div class="card"><div class="post-head"><div class="avatar">${String(name).charAt(0).toUpperCase()}</div><div><b>${name}</b><small>${p.created_at||p.date||''} • ${p.category||'General'}</small></div></div><b>${title}</b><div class="post-text">${text}</div><span class="tag">#${p.category||'General'}</span></div>`}).join(''):'<div class="card">No posts yet. Be the first to post! 🎉</div>';}
+function init(){if(!token)return;authBox.classList.add('hidden');app.classList.remove('hidden');if(user){myName.textContent=user.name||user.email||'You';myAvatar.textContent=String(myName.textContent).charAt(0).toUpperCase()}loadPosts()}
+init();
 </script>
 </body>
 </html>
