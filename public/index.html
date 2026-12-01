@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head><title>PeerConnect Lite - UNIZULU</title>
+<style>
+body{font-family:Arial;max-width:800px;margin:20px auto;padding:20px;background:#f4f4f4}
+.card{background:white;padding:15px;margin:10px 0;border-radius:8px}
+input,textarea,select{width:100%;padding:10px;margin:5px 0}
+button{background:#0066cc;color:white;padding:10px;border:none;border-radius:5px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>🎓 PeerConnect Lite</h1>
+<p>Connect UNIZULU students - Ask questions, share resources</p>
+
+<div class="card">
+<h3>Register / Login</h3>
+<input id="name" placeholder="Full Name">
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<input id="course" placeholder="Course e.g. BSc CS">
+<button onclick="register()">Register</button>
+<button onclick="login()">Login</button>
+<p id="authMsg"></p>
+</div>
+
+<div class="card">
+<h3>Ask a Question</h3>
+<input id="title" placeholder="Title e.g. How to pass COMP315?">
+<select id="module"><option>COMP315</option><option>MATH201</option><option>COMP201</option></select>
+<textarea id="content" placeholder="Your question..."></textarea>
+<button onclick="postQuestion()">Post Question</button>
+</div>
+
+<div id="posts"></div>
+
+<script>
+async function register(){
+  const res = await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:document.getElementById('name').value,email:document.getElementById('email').value,password:document.getElementById('password').value,course:document.getElementById('course').value})});
+  const data = await res.json();
+  document.getElementById('authMsg').innerText = data.success ? 'Registered! Now login' : data.message;
+}
+async function login(){
+  const res = await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:document.getElementById('email').value,password:document.getElementById('password').value})});
+  const data = await res.json();
+  document.getElementById('authMsg').innerText = data.success ? 'Welcome '+data.name : data.message;
+}
+async function postQuestion(){
+  await fetch('/api/posts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:document.getElementById('title').value,content:document.getElementById('content').value,module:document.getElementById('module').value})});
+  loadPosts();
+}
+async function loadPosts(){
+  const res = await fetch('/api/posts');
+  const posts = await res.json();
+  document.getElementById('posts').innerHTML = posts.map(p=>`<div class="card"><h3>${p.title}</h3><p><b>${p.module}</b> by ${p.author}</p><p>${p.content}</p></div>`).join('');
+}
+loadPosts();
+</script>
+</body>
+</html>
